@@ -1,0 +1,10 @@
+# Local exports and records: these hold your own addresses and sender list.
+inventory*.json
+still-arriving.json
+unsubscribe-ledger.csv
+filters*.txt
+gmail-filters*.xml
+
+# Python
+__pycache__/
+*.pyc
