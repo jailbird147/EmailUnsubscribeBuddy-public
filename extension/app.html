@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="style.css" />
+    <title>EmailUnsubscribeBuddy</title>
+  </head>
+  <body>
+    <h1>EmailUnsubscribeBuddy</h1>
+    <p class="muted">
+      Reads message headers from your own mailboxes and groups them by sender and account.
+      No network requests, no uploads, no changes to your mail.
+    </p>
+
+    <div class="panel">
+      <div class="controls">
+        <div>
+          <label for="days">Look back (days)</label>
+          <input id="days" type="number" min="1" max="3650" step="1" value="90" />
+        </div>
+        <div>
+          <label for="max">Max messages per folder</label>
+          <input id="max" type="number" min="20" max="20000" step="20" value="800" />
+        </div>
+        <label class="check" for="archives">
+          <input id="archives" type="checkbox" checked />
+          Include All Mail / archive folders
+        </label>
+        <button id="scan" class="primary">Scan mailboxes</button>
+      </div>
+
+      <div class="track"><div id="bar"></div></div>
+      <div class="status">
+        <span id="progressText">Not started</span>
+        <span id="log"></span>
+      </div>
+    </div>
+
+    <div id="summary" class="summary"></div>
+
+    <div id="tableWrap" hidden>
+      <h2>Senders</h2>
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Sender</th>
+              <th>Account</th>
+              <th class="num">Msgs</th>
+              <th class="num">Unread</th>
+              <th>Unsubscribe</th>
+              <th>Last seen</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="tableNote" class="muted small"></p>
+    </div>
+
+    <div id="exportPanel" hidden>
+      <h2>Export</h2>
+      <p class="muted small">
+        Save this file, then run the local helper on it:
+        <code>python unsubscribe.py report inventory.json</code>
+      </p>
+      <textarea id="json" spellcheck="false" readonly></textarea>
+      <div class="buttons">
+        <button id="copyJson">Copy JSON</button>
+        <button id="downloadJson" class="primary">Save inventory.json</button>
+      </div>
+    </div>
+
+    <p class="muted small" style="margin-top: 32px">
+      Headers only: the inventory shows what your mail already says about itself
+      (List-Unsubscribe, List-Id, Precedence). Messages that are still downloading or
+      encrypted are skipped. Larger windows and caps take longer.
+    </p>
+
+    <script src="app.js"></script>
+  </body>
+</html>
