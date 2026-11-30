@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "EmailUnsubscribeBuddy",
+  "version": "0.1.0",
+  "description": "Reads the mail headers already in your Thunderbird mailboxes and builds a local list of bulk senders you can unsubscribe from, rank and re-check.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "emailunsubscribe-buddy@example.invalid",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": ["accountsRead", "messagesRead"],
+  "action": {
+    "default_title": "EmailUnsubscribeBuddy",
+    "default_popup": "popup.html"
+  }
+}
